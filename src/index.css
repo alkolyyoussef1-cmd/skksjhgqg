@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+:root {
+  --gf-purple-deep: #14002b;
+  --gf-purple-mid: #3a0072;
+  --gf-purple-bright: #7d1ad6;
+  --gf-navy-reel: #04153a;
+  --gf-gold-light: #fff3a3;
+  --gf-gold-mid: #ffd03d;
+  --gf-gold-deep: #b86e00;
+  --gf-crimson: #940b0e;
+  --gf-emerald-top: #5bff58;
+  --gf-emerald-bot: #007d0a;
+  --gf-blue-top: #329eff;
+  --gf-blue-bot: #003b9c;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0d001b;
+  color: #ffffff;
+  font-family: 'Tajawal', 'Outfit', sans-serif;
+  user-select: none;
+}
+
+.font-display {
+  font-family: 'Cinzel', 'Outfit', serif;
+}
+
+.font-arcade {
+  font-family: 'Outfit', 'Tajawal', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-ar {
+  font-family: 'Tajawal', 'Outfit', sans-serif;
+}
+
+/* Gold metallic embossed text */
+.text-gold-metallic {
+  background: linear-gradient(180deg, #fffbe0 0%, #ffe059 38%, #f5a600 68%, #9e5300 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.9));
+}
+
+.text-gold-title {
+  background: linear-gradient(180deg, #fff7b8 0%, #ffcf33 48%, #d96b00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(120, 12, 12, 0.95)) drop-shadow(0 4px 10px rgba(255, 160, 0, 0.45));
+}
+
+/* Dark navy Greek-key inspired reel tile pattern */
+.bg-reel-pattern {
+  background-color: #031336;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(4, 24, 68, 0.1) 18%, rgba(4, 24, 68, 0.1) 82%, rgba(0, 0, 0, 0.62) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(22, 62, 138, 0.24) 0px,
+      rgba(22, 62, 138, 0.24) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(16, 48, 118, 0.24) 0px,
+      rgba(16, 48, 118, 0.24) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+}
+
+/* Ornate gold border frame */
+.gold-frame {
+  border: 2px solid #f7ca44;
+  box-shadow:
+    inset 0 0 0 1px #8c4d00,
+    0 0 0 1px #4f2800,
+    0 3px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* Glossy reference green button (SPIN / START) */
+.btn-gloss-green {
+  background: linear-gradient(180deg, #83ff6f 0%, #2dd829 22%, #00a80e 58%, #006608 100%);
+  border: 2px solid #e6ffd4;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.65),
+    inset 0 -4px 6px rgba(0, 48, 0, 0.55),
+    0 3px 0 #003e05,
+    0 6px 14px rgba(0, 0, 0, 0.55);
+}
+.btn-gloss-green:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.btn-gloss-green:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.5),
+    0 1px 0 #003e05,
+    0 3px 8px rgba(0, 0, 0, 0.55);
+}
+.btn-gloss-green:disabled {
+  filter: saturate(0.35) brightness(0.7);
+  cursor: not-allowed;
+}
+
+/* Glossy reference royal blue button (MAX / RETURN / Arrows) */
+.btn-gloss-blue {
+  background: linear-gradient(180deg, #52b8ff 0%, #1179ff 28%, #0044b8 70%, #00236e 100%);
+  border: 2px solid #9fd4ff;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 -3px 5px rgba(0, 12, 60, 0.65),
+    0 3px 0 #00174f,
+    0 5px 12px rgba(0, 0, 0, 0.5);
+}
+.btn-gloss-blue:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.btn-gloss-blue:active:not(:disabled) {
+  transform: translateY(2px);
+}
+.btn-gloss-blue:disabled {
+  filter: saturate(0.2) brightness(0.65);
+  cursor: not-allowed;
+}
+
+/* Glossy metallic stepper button (- / +) */
+.btn-gloss-silver {
+  background: linear-gradient(180deg, #d7dbe2 0%, #8e96a3 50%, #5c6370 100%);
+  border: 1.5px solid #eef1f6;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.btn-gloss-silver:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Purple header glass bar */
+.top-purple-bar {
+  background: linear-gradient(180deg, #4b0094 0%, #7d0fd6 48%, #3c0075 100%);
+  border-bottom: 2px solid #cf6cff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Bottom control bar */
+.bottom-purple-deck {
+  background: linear-gradient(180deg, #4f0999 0%, #2a0054 45%, #16002e 100%);
+  border-top: 2px solid #d17aff;
+  box-shadow: inset 0 2px 8px rgba(255, 160, 255, 0.25);
+}
+
+/* Win readout inner display */
+.win-display-box {
+  background: linear-gradient(180deg, #170033 0%, #2b005a 55%, #14002b 100%);
+  border: 2px solid #f7ca44;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 8px rgba(247, 202, 68, 0.25);
+}
+
+/* Jackpot tier colors matching the reference video */
+.jp-grand {
+  background: linear-gradient(180deg, #4f0000 0%, #1d0000 50%, #3d0000 100%);
+  border: 2px solid #ffd452;
+  box-shadow: inset 0 0 12px rgba(255, 50, 20, 0.6), 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+.jp-mega {
+  background: linear-gradient(180deg, #490090 0%, #190038 52%, #3a0072 100%);
+  border: 2px solid #c95cff;
+  box-shadow: inset 0 0 12px rgba(190, 70, 255, 0.55), 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+.jp-major {
+  background: linear-gradient(180deg, #75007d 0%, #2f0034 55%, #5c0063 100%);
+  border: 1.5px solid #ff63f5;
+  box-shadow: inset 0 0 8px rgba(255, 80, 240, 0.45);
+}
+.jp-minor {
+  background: linear-gradient(180deg, #003e91 0%, #001638 55%, #003070 100%);
+  border: 1.5px solid #45b2ff;
+  box-shadow: inset 0 0 8px rgba(60, 175, 255, 0.45);
+}
+.jp-mini {
+  background: linear-gradient(180deg, #006614 0%, #002407 55%, #004e0f 100%);
+  border: 1.5px solid #52f060;
+  box-shadow: inset 0 0 8px rgba(65, 240, 85, 0.45);
+}
+
+/* Custom animations (compositor-only: transform & opacity) */
+@keyframes gfReelBounce {
+  0% { transform: translateY(-10px); }
+  55% { transform: translateY(4px); }
+  80% { transform: translateY(-2px); }
+  100% { transform: translateY(0); }
+}
+.animate-reel-stop {
+  animation: gfReelBounce 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes gfReelScroll {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+.animate-reel-spin {
+  animation: gfReelScroll 180ms linear infinite;
+}
+
+@keyframes gfWinPulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.08); filter: brightness(1.3); }
+}
+.animate-win-pulse {
+  animation: gfWinPulse 750ms ease-in-out infinite;
+}
+
+@keyframes gfWinRing {
+  0%, 100% { opacity: 0.7; box-shadow: inset 0 0 0 2px #ffea66, 0 0 10px rgba(255, 215, 60, 0.65); }
+  50% { opacity: 1; box-shadow: inset 0 0 0 3px #fff8b8, 0 0 18px rgba(255, 215, 60, 0.95); }
+}
+.animate-win-ring {
+  animation: gfWinRing 750ms ease-in-out infinite;
+}
+
+@keyframes gfFloatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.animate-float-slow {
+  animation: gfFloatSlow 3.2s ease-in-out infinite;
+}
+
+@keyframes gfPopIn {
+  0% { opacity: 0; transform: scale(0.72); }
+  70% { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.animate-pop-in {
+  animation: gfPopIn 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gfFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in {
+  animation: gfFadeIn 280ms ease-out forwards;
+}
+
+@keyframes gfCoinFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 120px), var(--ty, 280px), 0) scale(var(--sc, 1)) rotate(var(--rot, 540deg));
+  }
+}
+.animate-coin-fly {
+  animation: gfCoinFly var(--dur, 1.4s) cubic-bezier(0.2, 0.65, 0.35, 1) var(--delay, 0s) both;
+}
+
+/* Custom sleek scrollbar for Pay Table & History */
+.gf-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(247, 202, 68, 0.55) rgba(20, 0, 43, 0.4);
+}
+.gf-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.gf-scroll::-webkit-scrollbar-track {
+  background: rgba(20, 0, 43, 0.45);
+  border-radius: 4px;
+}
+.gf-scroll::-webkit-scrollbar-thumb {
+  background: rgba(247, 202, 68, 0.55);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reel-spin,
+  .animate-reel-stop,
+  .animate-win-pulse,
+  .animate-win-ring,
+  .animate-float-slow,
+  .animate-coin-fly {
+    animation: none !important;
+  }
+}
